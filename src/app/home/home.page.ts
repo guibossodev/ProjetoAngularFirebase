@@ -4,6 +4,7 @@ import { CrudService } from '../services/crud.service';
 import { Storage, getDownloadURL, ref, uploadBytesResumable } from '@angular/fire/storage';
 import { MessageService } from '../services/message.service';
 import { Router } from '@angular/router';
+import { APIService } from '../services/api.services';
 
 @Component({
   selector: 'app-home',
@@ -11,18 +12,23 @@ import { Router } from '@angular/router';
   styleUrls: ['home.page.scss'],
 })
 export class HomePage {
+  
+  articles: any
 
-  pokemon:any = {
-    nome: null,
-    poder: null
-  };
-
-  constructor( 
-    public crudService: CrudService
-  ){ }
-
-  enviar() {
-    this.crudService.insert(this.pokemon, 'pokemons');
+  constructor(
+    public apiService: APIService
+  ) {
+    this.carregarNoticias();
   }
+
+    carregarNoticias(){
+      this.apiService.get('top-headlines?country=us&apiKey=20f59a56e8e3454296ace63f237f9089').subscribe((noticias)=>{
+        console.log(noticias);
+        this.articles = noticias.articles;
+      });
+
+      
+    }
+
 
 }
